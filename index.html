@@ -181,28 +181,37 @@ progress{width:100%;accent-color:var(--accent);height:8px}
 <aside class="conv">
 <div class="cbody">
 <div class="ctop"><h2 id="ptitle">Konversi</h2><p id="convFor"></p></div>
-<div class="opt" id="modes" role="group" aria-label="Mode"><label><input type="radio" name="mode" value="convert" checked>Konversi</label><label><input type="radio" name="mode" value="cutout">Hapus latar</label></div>
+<div class="opt three" id="modes" role="group" aria-label="Mode"><label><input type="radio" name="mode" value="convert" checked>Konversi</label><label><input type="radio" name="mode" value="cutout">Hapus latar</label><label><input type="radio" name="mode" value="upscale">Upscale</label></div>
 <div class="group"><h3>Format hasil</h3><div class="fmts" id="fmts" role="group" aria-label="Format hasil"></div><div class="hint" id="fmtHint"></div></div>
 <div class="group rm" id="rm" hidden>
 <h3>Pengaturan hapus latar</h3>
 <div class="model" id="model"></div>
 <div class="lbl">Latar pengganti</div>
 <div class="opt three" id="bgopt"><label><input type="radio" name="bg" value="transparent" checked>Transparan</label><label><input type="radio" name="bg" value="white">Putih</label><label><input type="radio" name="bg" value="color">Warna</label></div>
-<div id="colorrow" class="colorrow" hidden><input type="color" class="colorsw" id="bgcolor" value="#f6c945" aria-label="Warna latar"><span class="hint">Warna latar pengganti</span></div>
+<div id="colorrow" class="colorrow" hidden><input type="color" class="colorsw" id="bgcolor" value="#f6c945" aria-label="Warna latar"></div>
 <label><span>Haluskan tepi <output id="fv">2</output></span><input type="range" id="feather" min="0" max="8" value="2"></label>
 <label class="switch tidy"><input type="checkbox" id="crop">Pangkas ke objek</label>
-<p class="hint" style="margin-top:-6px">Memotong gambar sedekat mungkin ke objek, cocok untuk foto produk.</p>
+</div>
+<div class="group rm" id="up" hidden>
+<h3>Pengaturan upscale</h3>
+<div class="lbl">Ukuran hasil</div>
+<div class="scales" id="scales" role="group" aria-label="Ukuran hasil"></div>
+<div class="upest" id="upest" aria-live="polite"></div>
+<div class="lbl">Jenis gambar</div>
+<div class="opt" id="upkind" role="group" aria-label="Jenis gambar"><label><input type="radio" name="upkind" value="photo" checked>Foto &amp; umum</label><label><input type="radio" name="upkind" value="art">Logo &amp; ilustrasi</label></div>
+<div class="lbl">Mesin upscale</div>
+<div class="model" id="engine"></div>
 </div>
 <div class="group"><h3>Pengaturan</h3>
 <label id="qWrap"><span>Kualitas <output id="qv">80</output></span><input type="range" id="quality" min="10" max="100" value="80"></label>
-<label class="switch tidy"><input type="checkbox" id="delSrc">Hapus file asli setelah dikonversi</label><p class="hint" style="margin-top:-6px">File asli dipindah ke Recycle Bin, jadi folder tidak penuh. Masih bisa diurungkan.</p>
+<label class="switch tidy"><input type="checkbox" id="delSrc">Hapus file asli setelah dikonversi</label><p class="hint" style="margin-top:-6px">Dipindah ke Recycle Bin, bisa dikembalikan.</p>
 <div class="two"><label>Lebar maks. (px)<input type="number" id="maxw" min="16" placeholder="Asli"></label><label>Akhiran nama<input type="text" id="suffix" placeholder="-web"></label></div>
 </div>
 <div class="group"><h3>Simpan ke</h3><select id="dest" aria-label="Folder tujuan"></select></div>
 </div>
 <div class="cfoot">
 <div class="total" id="total" hidden></div>
-<progress id="prog" value="0" max="1" hidden></progress>
+<div class="run" id="prog" hidden role="progressbar" aria-label="Progres proses" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rtop"><span id="rname">Memproses</span><b id="rpct">0%</b></div><div class="rbar"><i id="rfill"></i></div><div class="rfoot"><div class="rsub" id="rsub"></div><button id="cancel" type="button">Batal</button></div></div>
 <button class="primary" id="go">Konversi</button>
 </div>
 </aside>

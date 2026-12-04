@@ -29,7 +29,10 @@ const MODELS = [
   { id: "best", label: "Terbaik", hint: "IS-Net (179 MB). Tepi paling tajam, memakai sekitar 1 GB RAM.", bytes: 178648008 },
 ];
 const mockHave = new Set();
+const ENGINE_BYTES = 45474481;
 const progressCbs = [];
+const workCbs = [];
+let mockCancel = false;
 
 const real = {
   scan: (root) => call("scan_project", { root }),
@@ -40,10 +43,19 @@ const real = {
   relocateDir: (from, to) => call("relocate_dir", { from, to }),
   trashPaths: (paths) => call("trash_paths", { paths }),
   convert: (paths, options) => call("convert_files", { paths, options }),
+  upscaleEngine: () => call("upscale_engine"),
+  upscaleDownload: () => call("upscale_download"),
+  upscaleRemove: () => call("upscale_remove"),
+  upscaleFiles: (paths, options) => call("upscale_files", { paths, options }),
   modelsList: () => call("models_list"),
   modelDownload: (id) => call("model_download", { id }),
   modelRemove: (id) => call("model_remove", { id }),
   removeBackgrounds: (paths, options) => call("remove_backgrounds", { paths, options }),
+  cancelWork: (on) => call("cancel_work", { on }),
+  onWork: async (cb) => {
+    const ev = await import("@tauri-apps/api/event");
+    return ev.listen("work-progress", (e) => cb(e.payload));
+  },
   onModelProgress: async (cb) => {
     const ev = await import("@tauri-apps/api/event");
     return ev.listen("model-progress", (e) => cb(e.payload));
@@ -158,6 +170,8 @@ const mock = {
     }
   },
   convert: async (paths, o) => {
+    await new Promise((r) => setTimeout(r, window.__mockConvMs ?? 150));
+    if (mockCancel) return paths.map((p) => ({ input: p, output: null, bytesIn: 0, bytesOut: 0, error: "Dibatalkan" }));
     const mime = { webp: "image/webp", jpg: "image/jpeg", png: "image/png" }[o.target] || "image/png";
     const out = [];
     for (const p of paths) {
@@ -191,7 +205,11 @@ const mock = {
   },
   modelRemove: async (id) => { mockHave.delete(id); },
   onModelProgress: async (cb) => { progressCbs.push(cb); return () => {}; },
+  onWork: async (cb) => { workCbs.push(cb); return () => {}; },
+  cancelWork: async (on) => { mockCancel = !!on; },
   removeBackgrounds: async (paths, o) => {
+    await new Promise((r) => setTimeout(r, window.__mockCutMs ?? 250));
+    if (mockCancel) return paths.map((p) => ({ input: p, output: null, bytesIn: 0, bytesOut: 0, error: "Dibatalkan" }));
     if (!mockHave.has(o.model)) throw new Error("model belum diunduh");
     const out = [];
     for (const p of paths) {
@@ -224,6 +242,43 @@ const mock = {
     }
     return out;
   },
+  upscaleEngine: async () => ({ have: mockHave.has("engine"), bytes: ENGINE_BYTES }),
+  upscaleDownload: async () => {
+    for (let i = 1; i <= 4; i++) {
+      await new Promise((r) => setTimeout(r, window.__mockDlMs ?? 40));
+      progressCbs.forEach((cb) => cb({ id: "engine", done: (ENGINE_BYTES * i) / 4, total: ENGINE_BYTES }));
+    }
+    mockHave.add("engine");
+  },
+  upscaleRemove: async () => { mockHave.delete("engine"); },
+  upscaleFiles: async (paths, o) => {
+    if (!mockHave.has("engine")) throw new Error("mesin upscale belum diunduh");
+    const out = [];
+    for (const p of paths) {
+      const v = files.get(p);
+      if (!v) { out.push({ input: p, output: null, bytesIn: 0, bytesOut: 0, error: "Berkas tidak ditemukan" }); continue; }
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = v.url; });
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const s = o.scale.times ? o.scale.times : o.scale.longSide / Math.max(w, h);
+      if (s <= 1.0001) { out.push({ input: p, output: null, bytesIn: 0, bytesOut: 0, error: "Ukuran sudah mencapai target atau lebih" }); continue; }
+      const w2 = Math.round(w * s), h2 = Math.round(h * s);
+      const passes = Math.max(1, Math.ceil(Math.log(s) / Math.log(4) - 1e-9)), tick = window.__mockWorkMs ?? 70;
+      let stop = false;
+      outer: for (let ps = 1; ps <= passes; ps++) for (let k = 0; k <= 10; k++) { if (mockCancel) { stop = true; break outer; } workCbs.forEach((cb) => cb({ pass: ps, passes, pct: k / 10 })); await new Promise((r) => setTimeout(r, tick)); }
+      if (stop) { out.push({ input: p, output: null, bytesIn: 0, bytesOut: 0, error: "Dibatalkan" }); continue; }
+      const c = Object.assign(document.createElement("canvas"), { width: w2, height: h2 });
+      const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, w2, h2);
+      const mime = { webp: "image/webp", png: "image/png", jpg: "image/jpeg" }[o.target] || "image/png";
+      const blob = await new Promise((r) => c.toBlob(r, mime, o.quality / 100));
+      const dir = o.outDir || parentOf(p);
+      const stem = baseOf(p).replace(/\.[^.]+$/, "");
+      const dest = uniq(N(dir), stem + o.suffix + "." + o.target);
+      await putFile(dest, blob);
+      if (o.deleteSource && K(dest) !== K(p)) files.delete(p);
+      out.push({ input: p, output: dest, bytesIn: v.size, bytesOut: blob.size, error: null });
+    }
+    return out;
+  },
   thumb: (p) => { const f = files.get(p) || files.get(find(files, p)); return f ? f.url : ""; },
   pickDir: async () => (window.__mockPick && window.__mockPick.length ? window.__mockPick.shift() : null),
   pickImages: async () => (window.__mockImages ? window.__mockImages.splice(0) : []),
@@ -242,7 +297,13 @@ export const modelsList = (...a) => impl.modelsList(...a);
 export const modelDownload = (...a) => impl.modelDownload(...a);
 export const modelRemove = (...a) => impl.modelRemove(...a);
 export const removeBackgrounds = (...a) => impl.removeBackgrounds(...a);
+export const cancelWork = (...a) => impl.cancelWork(...a);
+export const onWork = (...a) => impl.onWork(...a);
 export const onModelProgress = (...a) => impl.onModelProgress(...a);
+export const upscaleEngine = (...a) => impl.upscaleEngine(...a);
+export const upscaleDownload = (...a) => impl.upscaleDownload(...a);
+export const upscaleRemove = (...a) => impl.upscaleRemove(...a);
+export const upscaleFiles = (...a) => impl.upscaleFiles(...a);
 export const thumb = (...a) => impl.thumb(...a);
 export const pickDir = (...a) => impl.pickDir(...a);
 export const pickImages = (...a) => impl.pickImages(...a);

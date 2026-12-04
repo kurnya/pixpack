@@ -23,6 +23,8 @@ thiserror = "2"
 trash = "5"
 ureq = { version = "3", features = ["platform-verifier"] }
 md-5 = "0.10"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
 ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "tracing", "download-binaries", "tls-native", "copy-dylibs", "api-24"] }
 
 [profile.release]

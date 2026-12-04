@@ -1,6 +1,7 @@
 mod bgremove;
 mod convert;
 mod fsops;
+mod upscale;
 
 use fsops::Scan;
 
@@ -48,6 +49,11 @@ pub fn run() {
             bgremove::model_download,
             bgremove::model_remove,
             bgremove::remove_backgrounds,
+            upscale::upscale_engine,
+            upscale::upscale_download,
+            upscale::upscale_remove,
+            upscale::upscale_files,
+            upscale::cancel_work,
             scan_project,
             make_dir,
             rename_path,
