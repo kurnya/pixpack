@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixpack</title>
+</head>
+<body>
+<div class="win">
+<header class="bar" data-tauri-drag-region><span class="logo"><svg class="brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="12.00 9.00 40.00 49.00" ><g><path fill="currentColor" fill-rule="evenodd" d="M51.98 25.17L51.95 24.75L51.92 24.33L51.87 23.92L51.82 23.51L51.75 23.09L51.67 22.68L51.59 22.28L51.49 21.87L51.38 21.47L51.27 21.07L51.14 20.67L51.01 20.27L50.86 19.88L50.71 19.49L50.54 19.11L50.37 18.73L50.18 18.36L49.99 17.99L49.79 17.62L49.58 17.26L49.36 16.91L49.13 16.56L48.90 16.21L48.65 15.87L48.40 15.54L48.14 15.22L47.87 14.90L47.60 14.58L47.31 14.28L47.02 13.98L46.72 13.69L46.42 13.40L46.10 13.13L45.78 12.86L45.46 12.60L45.13 12.35L44.79 12.10L44.44 11.87L44.09 11.64L43.74 11.42L43.38 11.21L43.01 11.01L42.64 10.82L42.27 10.63L41.89 10.46L41.51 10.29L41.12 10.14L40.73 9.99L40.33 9.86L39.93 9.73L39.53 9.62L39.13 9.51L38.72 9.41L38.32 9.33L37.91 9.25L37.49 9.18L37.08 9.13L36.67 9.08L36.25 9.05L35.83 9.02L35.42 9.01L35.00 9.00L34.58 9.01L34.17 9.02L33.75 9.05L33.33 9.08L32.92 9.13L32.51 9.18L32.09 9.25L31.68 9.33L31.28 9.41L30.87 9.51L30.47 9.62L30.07 9.73L30.00 9.75L30.00 9.00L27.50 9.00L14.50 9.00L12.00 9.00L12.00 11.50L12.00 27.50L12.00 55.00L15.00 58.00L18.00 55.00L21.00 58.00L24.00 55.00L27.00 58.00L30.00 55.00L30.00 42.25L30.07 42.27L30.47 42.38L30.87 42.49L31.28 42.59L31.68 42.67L32.09 42.75L32.51 42.82L32.92 42.87L33.33 42.92L33.75 42.95L34.17 42.98L34.58 42.99L35.00 43.00L35.42 42.99L35.83 42.98L36.25 42.95L36.67 42.92L37.08 42.87L37.49 42.82L37.91 42.75L38.32 42.67L38.72 42.59L39.13 42.49L39.53 42.38L39.93 42.27L40.33 42.14L40.73 42.01L41.12 41.86L41.51 41.71L41.89 41.54L42.27 41.37L42.64 41.18L43.01 40.99L43.38 40.79L43.74 40.58L44.09 40.36L44.44 40.13L44.79 39.90L45.13 39.65L45.46 39.40L45.78 39.14L46.10 38.87L46.42 38.60L46.72 38.31L47.02 38.02L47.31 37.72L47.60 37.42L47.87 37.10L48.14 36.78L48.40 36.46L48.65 36.13L48.90 35.79L49.13 35.44L49.36 35.09L49.58 34.74L49.79 34.38L49.99 34.01L50.18 33.64L50.37 33.27L50.54 32.89L50.71 32.51L50.86 32.12L51.01 31.73L51.14 31.33L51.27 30.93L51.38 30.53L51.49 30.13L51.59 29.72L51.67 29.32L51.75 28.91L51.82 28.49L51.87 28.08L51.92 27.67L51.95 27.25L51.98 26.83L51.99 26.42L52.00 26.00L51.99 25.58ZM41.00 32.00L29.00 32.00L29.00 20.00L41.00 20.00Z"/><path fill="#f6c945" d="M41.00 20.00L41.00 32.00L29.00 32.00L29.00 20.00Z"/></g></svg><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="6.17 -69.25 313.50 85.92" role="img" aria-label="Pixpack"><path fill="currentColor" d="M66.41 -55.92L67.00 -56.05L67.56 -56.22L68.09 -56.42L68.58 -56.67L69.03 -56.95L69.45 -57.27L69.83 -57.62L70.18 -58.01L70.49 -58.42L70.77 -58.85L71.01 -59.31L71.21 -59.78L71.37 -60.28L71.50 -60.80L71.59 -61.35L71.65 -61.91L71.67 -62.50L71.65 -63.09L71.59 -63.66L71.50 -64.20L71.37 -64.72L71.21 -65.22L71.01 -65.69L70.77 -66.15L70.49 -66.58L70.18 -66.99L69.83 -67.38L69.45 -67.73L69.03 -68.05L68.58 -68.33L68.09 -68.58L67.56 -68.78L67.00 -68.95L66.41 -69.08L65.78 -69.18L65.12 -69.23L64.42 -69.25L63.72 -69.23L63.05 -69.18L62.42 -69.08L61.83 -68.95L61.27 -68.78L60.75 -68.58L60.26 -68.33L59.80 -68.05L59.38 -67.73L59.00 -67.38L58.65 -66.99L58.34 -66.58L58.06 -66.15L57.83 -65.69L57.62 -65.22L57.46 -64.72L57.33 -64.20L57.24 -63.66L57.19 -63.09L57.17 -62.50L57.19 -61.91L57.24 -61.35L57.33 -60.80L57.46 -60.28L57.62 -59.78L57.83 -59.30L58.06 -58.85L58.34 -58.42L58.65 -58.01L59.00 -57.62L59.38 -57.27L59.80 -56.95L60.26 -56.67L60.75 -56.42L61.27 -56.22L61.83 -56.05L62.42 -55.92L63.05 -55.83L63.72 -55.77L64.42 -55.75L65.12 -55.77L65.78 -55.83ZM285.33 -20.83L289.33 -20.83L303.92 0.00L319.67 0.00L319.67 -0.50L300.58 -26.67L317.67 -49.50L317.67 -50.00L303.33 -50.00L289.33 -30.83L285.33 -30.83L285.33 -66.67L271.83 -66.67L271.83 0.00L285.33 0.00ZM71.17 -50.00L57.67 -50.00L57.67 0.00L71.17 0.00ZM95.50 -17.50L97.50 -17.50L107.00 0.00L122.00 0.00L122.00 -0.50L107.17 -26.33L119.92 -49.50L119.92 -50.00L106.33 -50.00L98.67 -35.00L96.67 -35.00L88.67 -50.00L73.92 -50.00L73.92 -49.50L87.50 -26.00L72.33 -0.50L72.33 0.00L86.33 0.00ZM192.70 0.98L193.69 0.91L194.64 0.80L195.56 0.65L196.44 0.46L197.28 0.22L198.08 -0.06L198.84 -0.39L199.56 -0.76L200.25 -1.17L200.90 -1.61L201.52 -2.07L202.11 -2.56L202.66 -3.06L203.19 -3.58L203.68 -4.13L204.14 -4.69L204.57 -5.27L204.97 -5.88L205.33 -6.50L207.33 -6.50L207.33 0.00L219.83 0.00L219.83 -50.00L207.33 -50.00L207.33 -43.50L205.33 -43.50L204.97 -44.17L204.57 -44.81L204.14 -45.43L203.67 -46.01L203.18 -46.57L202.65 -47.10L202.09 -47.61L201.49 -48.09L200.87 -48.54L200.21 -48.96L199.51 -49.35L198.78 -49.69L198.01 -50.00L197.21 -50.27L196.36 -50.49L195.48 -50.67L194.56 -50.82L193.61 -50.92L192.61 -50.98L191.58 -51.00L190.24 -50.97L188.94 -50.87L187.69 -50.71L186.49 -50.48L185.33 -50.19L184.22 -49.83L183.16 -49.41L182.14 -48.92L181.17 -48.37L180.25 -47.75L179.37 -47.07L178.54 -46.35L177.76 -45.57L177.02 -44.74L176.32 -43.85L175.68 -42.92L175.07 -41.93L174.52 -40.90L174.01 -39.81L173.54 -38.67L173.12 -37.48L172.75 -36.26L172.42 -34.99L172.13 -33.69L171.89 -32.35L171.69 -30.98L171.53 -29.56L171.49 -29.04L171.47 -29.31L171.32 -30.71L171.12 -32.07L170.89 -33.40L170.60 -34.70L170.28 -35.96L169.91 -37.18L169.50 -38.38L169.04 -39.53L168.54 -40.62L168.00 -41.67L167.41 -42.67L166.77 -43.62L166.09 -44.53L165.36 -45.38L164.59 -46.17L163.78 -46.92L162.92 -47.62L162.01 -48.27L161.05 -48.84L160.05 -49.35L159.00 -49.78L157.90 -50.16L156.75 -50.46L155.55 -50.70L154.30 -50.87L153.01 -50.97L151.67 -51.00L150.57 -50.98L149.52 -50.91L148.52 -50.80L147.56 -50.65L146.65 -50.46L145.78 -50.22L144.95 -49.94L144.17 -49.61L143.44 -49.25L142.75 -48.83L142.10 -48.39L141.48 -47.93L140.89 -47.44L140.34 -46.94L139.81 -46.42L139.32 -45.87L138.86 -45.31L138.43 -44.73L138.03 -44.12L137.67 -43.50L135.67 -43.50L135.67 -50.00L123.17 -50.00L123.17 16.67L136.67 16.67L136.67 -5.50L138.67 -5.50L139.05 -4.91L139.45 -4.35L139.89 -3.81L140.35 -3.30L140.83 -2.81L141.35 -2.35L141.89 -1.91L142.45 -1.50L143.05 -1.11L143.67 -0.75L144.32 -0.42L145.00 -0.12L145.72 0.14L146.47 0.37L147.25 0.56L148.07 0.72L148.92 0.84L149.80 0.93L150.72 0.98L151.67 1.00L152.98 0.97L154.25 0.87L155.47 0.71L156.65 0.48L157.78 0.19L158.87 -0.17L159.92 -0.59L160.92 -1.08L161.88 -1.63L162.79 -2.25L163.66 -2.93L164.49 -3.65L165.26 -4.44L166.00 -5.27L166.69 -6.16L167.33 -7.09L167.93 -8.09L168.49 -9.13L168.99 -10.23L169.46 -11.38L169.88 -12.57L170.25 -13.80L170.58 -15.06L170.87 -16.36L171.11 -17.70L171.31 -19.07L171.47 -20.48L171.51 -21.00L171.53 -20.73L171.68 -19.34L171.88 -17.98L172.11 -16.65L172.40 -15.36L172.72 -14.10L173.09 -12.87L173.50 -11.67L173.96 -10.51L174.46 -9.40L175.01 -8.35L175.61 -7.34L176.25 -6.39L176.94 -5.48L177.68 -4.63L178.46 -3.83L179.29 -3.08L180.17 -2.38L181.09 -1.73L182.07 -1.16L183.09 -0.65L184.17 -0.21L185.29 0.16L186.47 0.46L187.69 0.70L188.97 0.87L190.29 0.97L191.67 1.00ZM193.41 -8.66L192.59 -8.87L191.81 -9.16L191.07 -9.53L190.37 -9.98L189.71 -10.52L189.09 -11.14L188.50 -11.84L187.96 -12.62L187.46 -13.49L187.01 -14.44L186.62 -15.47L186.28 -16.58L185.99 -17.78L185.75 -19.06L185.57 -20.42L185.44 -21.87L185.36 -23.39L185.33 -25.00L185.36 -26.61L185.44 -28.13L185.57 -29.58L185.75 -30.94L185.99 -32.22L186.28 -33.41L186.62 -34.53L187.01 -35.56L187.46 -36.51L187.96 -37.38L188.50 -38.16L189.09 -38.86L189.71 -39.48L190.37 -40.02L191.07 -40.47L191.81 -40.84L192.59 -41.13L193.41 -41.34L194.27 -41.46L195.17 -41.50L196.16 -41.46L197.12 -41.32L198.03 -41.10L198.91 -40.79L199.74 -40.40L200.53 -39.91L201.28 -39.34L201.99 -38.67L202.66 -37.92L203.29 -37.08L203.87 -36.17L204.39 -35.19L204.84 -34.14L205.24 -33.03L205.57 -31.85L205.85 -30.61L206.06 -29.31L206.21 -27.94L206.30 -26.50L206.33 -25.00L206.30 -23.51L206.21 -22.09L206.06 -20.73L205.85 -19.43L205.57 -18.20L205.24 -17.02L204.84 -15.91L204.39 -14.87L203.87 -13.88L203.29 -12.96L202.66 -12.11L201.99 -11.35L201.28 -10.68L200.53 -10.10L199.74 -9.61L198.91 -9.21L198.03 -8.90L197.12 -8.68L196.16 -8.54L195.17 -8.50L194.27 -8.54ZM145.88 -8.68L144.97 -8.90L144.09 -9.21L143.26 -9.61L142.47 -10.11L141.72 -10.68L141.01 -11.35L140.34 -12.11L139.71 -12.96L139.13 -13.88L138.61 -14.87L138.16 -15.91L137.76 -17.02L137.43 -18.20L137.15 -19.43L136.94 -20.73L136.79 -22.09L136.70 -23.51L136.67 -25.00L136.70 -26.50L136.79 -27.94L136.94 -29.31L137.15 -30.61L137.43 -31.85L137.76 -33.03L138.16 -34.14L138.61 -35.19L139.13 -36.17L139.71 -37.08L140.34 -37.92L141.01 -38.67L141.72 -39.34L142.47 -39.91L143.26 -40.40L144.09 -40.79L144.97 -41.10L145.88 -41.32L146.84 -41.46L147.83 -41.50L148.73 -41.46L149.59 -41.34L150.41 -41.13L151.19 -40.84L151.93 -40.47L152.63 -40.02L153.29 -39.48L153.91 -38.86L154.50 -38.16L155.04 -37.38L155.54 -36.51L155.99 -35.56L156.38 -34.53L156.72 -33.41L157.01 -32.22L157.25 -30.94L157.43 -29.58L157.56 -28.14L157.64 -26.61L157.67 -25.00L157.64 -23.39L157.56 -21.86L157.43 -20.42L157.25 -19.06L157.01 -17.78L156.72 -16.58L156.38 -15.47L155.99 -14.44L155.54 -13.49L155.04 -12.62L154.50 -11.84L153.91 -11.14L153.29 -10.52L152.63 -9.98L151.93 -9.53L151.19 -9.16L150.41 -8.87L149.59 -8.67L148.73 -8.54L147.83 -8.50L146.84 -8.54ZM250.38 1.04L252.15 0.77L253.84 0.40L255.45 -0.08L256.97 -0.67L258.40 -1.36L259.76 -2.16L261.02 -3.07L262.21 -4.08L263.30 -5.19L264.31 -6.36L265.22 -7.61L266.05 -8.92L266.78 -10.31L267.42 -11.77L267.97 -13.31L268.44 -14.91L268.80 -16.59L269.08 -18.33L255.75 -18.33L255.62 -17.39L255.45 -16.49L255.24 -15.63L255.00 -14.82L254.73 -14.05L254.42 -13.33L254.08 -12.65L253.70 -12.01L253.28 -11.42L252.83 -10.88L252.35 -10.38L251.84 -9.93L251.31 -9.54L250.74 -9.20L250.15 -8.91L249.52 -8.67L248.87 -8.49L248.19 -8.36L247.49 -8.28L246.75 -8.25L245.81 -8.29L244.91 -8.42L244.06 -8.64L243.25 -8.94L242.49 -9.33L241.78 -9.81L241.11 -10.37L240.48 -11.02L239.91 -11.76L239.38 -12.58L238.89 -13.49L238.46 -14.47L238.08 -15.52L237.75 -16.65L237.47 -17.85L237.24 -19.13L237.06 -20.49L236.94 -21.92L236.86 -23.42L236.83 -25.00L236.86 -26.58L236.94 -28.08L237.07 -29.51L237.25 -30.87L237.48 -32.15L237.76 -33.35L238.10 -34.48L238.49 -35.53L238.93 -36.51L239.42 -37.42L239.96 -38.24L240.54 -38.98L241.17 -39.63L241.84 -40.19L242.56 -40.67L243.33 -41.06L244.14 -41.36L244.99 -41.58L245.89 -41.71L246.83 -41.75L247.55 -41.72L248.25 -41.65L248.91 -41.52L249.55 -41.34L250.17 -41.10L250.75 -40.82L251.31 -40.48L251.85 -40.10L252.35 -39.66L252.83 -39.17L253.28 -38.63L253.70 -38.04L254.08 -37.41L254.42 -36.73L254.73 -36.00L255.00 -35.23L255.24 -34.41L255.45 -33.54L255.62 -32.63L255.75 -31.67L269.08 -31.67L268.82 -33.44L268.47 -35.15L268.02 -36.77L267.48 -38.32L266.85 -39.79L266.13 -41.19L265.32 -42.50L264.42 -43.75L263.42 -44.91L262.33 -46.00L261.16 -47.00L259.90 -47.89L258.55 -48.68L257.12 -49.36L255.60 -49.94L254.00 -50.41L252.32 -50.78L250.55 -51.04L248.69 -51.20L246.75 -51.25L244.60 -51.18L242.53 -50.98L240.56 -50.64L238.68 -50.17L236.89 -49.56L235.19 -48.82L233.58 -47.94L232.06 -46.93L230.63 -45.78L229.29 -44.50L228.06 -43.09L226.97 -41.56L226.00 -39.91L225.16 -38.14L224.45 -36.25L223.87 -34.24L223.41 -32.11L223.09 -29.86L222.90 -27.49L222.83 -25.00L222.89 -22.63L223.08 -20.37L223.38 -18.20L223.81 -16.13L224.35 -14.17L225.02 -12.30L225.81 -10.53L226.73 -8.87L227.76 -7.30L228.92 -5.83L230.19 -4.49L231.57 -3.28L233.06 -2.22L234.66 -1.30L236.38 -0.52L238.20 0.12L240.13 0.61L242.17 0.97L244.32 1.18L246.58 1.25L248.52 1.20ZM19.67 16.67L19.67 -5.50L21.67 -5.50L22.05 -4.91L22.45 -4.35L22.89 -3.81L23.35 -3.30L23.83 -2.81L24.35 -2.35L24.89 -1.91L25.45 -1.50L26.05 -1.11L26.67 -0.75L27.32 -0.42L28.00 -0.12L28.72 0.14L29.47 0.37L30.25 0.56L31.07 0.72L31.92 0.84L32.80 0.93L33.72 0.98L34.67 1.00L35.98 0.97L37.25 0.87L38.47 0.71L39.65 0.48L40.78 0.19L41.87 -0.17L42.92 -0.59L43.92 -1.08L44.88 -1.63L45.79 -2.25L46.66 -2.93L47.48 -3.65L48.26 -4.44L49.00 -5.27L49.69 -6.16L50.33 -7.09L50.93 -8.09L51.49 -9.13L51.99 -10.23L52.46 -11.38L52.88 -12.57L53.25 -13.80L53.58 -15.06L53.87 -16.36L54.11 -17.70L54.31 -19.07L54.47 -20.48L54.58 -21.92L54.64 -23.40L54.67 -24.92L54.64 -26.42L54.58 -27.88L54.47 -29.31L54.32 -30.71L54.12 -32.07L53.89 -33.40L53.60 -34.70L53.28 -35.96L52.91 -37.18L52.50 -38.38L52.04 -39.53L51.54 -40.62L51.00 -41.67L50.41 -42.67L49.77 -43.62L49.09 -44.53L48.36 -45.38L47.59 -46.17L46.78 -46.92L45.92 -47.62L45.01 -48.27L44.05 -48.84L43.05 -49.35L42.00 -49.78L40.90 -50.16L39.75 -50.46L38.55 -50.70L37.30 -50.87L36.01 -50.97L34.67 -51.00L33.57 -50.98L32.52 -50.91L31.52 -50.80L30.56 -50.65L29.65 -50.46L28.78 -50.22L27.95 -49.94L27.17 -49.61L26.44 -49.25L25.75 -48.83L25.10 -48.39L24.48 -47.93L23.89 -47.44L23.34 -46.94L22.81 -46.42L22.32 -45.87L21.86 -45.31L21.43 -44.73L21.03 -44.12L20.67 -43.50L18.67 -43.50L18.67 -50.00L6.17 -50.00L6.17 16.67ZM28.88 -8.68L27.97 -8.90L27.09 -9.21L26.26 -9.61L25.47 -10.11L24.72 -10.68L24.01 -11.35L23.34 -12.11L22.71 -12.96L22.13 -13.88L21.61 -14.87L21.16 -15.91L20.76 -17.02L20.43 -18.20L20.15 -19.43L19.94 -20.73L19.79 -22.09L19.70 -23.51L19.67 -25.00L19.70 -26.50L19.79 -27.94L19.94 -29.31L20.15 -30.61L20.43 -31.85L20.76 -33.03L21.16 -34.14L21.61 -35.19L22.13 -36.17L22.71 -37.08L23.34 -37.92L24.01 -38.67L24.72 -39.34L25.47 -39.91L26.26 -40.40L27.09 -40.79L27.97 -41.10L28.88 -41.32L29.84 -41.46L30.83 -41.50L31.73 -41.46L32.59 -41.34L33.41 -41.13L34.19 -40.84L34.93 -40.47L35.63 -40.02L36.29 -39.48L36.91 -38.86L37.50 -38.16L38.04 -37.38L38.54 -36.51L38.99 -35.56L39.38 -34.53L39.72 -33.41L40.01 -32.22L40.25 -30.94L40.43 -29.58L40.56 -28.14L40.64 -26.61L40.67 -25.00L40.64 -23.39L40.56 -21.86L40.43 -20.42L40.25 -19.06L40.01 -17.78L39.72 -16.58L39.38 -15.47L38.99 -14.44L38.54 -13.49L38.04 -12.62L37.50 -11.84L36.91 -11.14L36.29 -10.52L35.63 -9.98L34.93 -9.53L34.19 -9.16L33.41 -8.87L32.59 -8.67L31.73 -8.54L30.83 -8.50L29.84 -8.54Z"/></svg></span><span id="path" data-tauri-drag-region></span><div class="net"><span id="syncText" aria-live="polite"></span><button id="set" class="ico" title="Pengaturan" aria-label="Pengaturan">⚙</button></div><div class="winctl" id="winctl"><button title="Perkecil" aria-label="Perkecil jendela"><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></button><button title="Perbesar" aria-label="Perbesar jendela"><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1"/></svg></button><button class="cls" title="Tutup" aria-label="Tutup jendela"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></button></div></header>
+<div class="body">
+
+<style>
+.side{background:var(--soft);border-right:1px solid var(--line);padding:16px 12px;overflow:hidden;display:flex;flex-direction:column;gap:20px;min-height:0;position:relative}
+.sizer{position:absolute;top:0;right:-3px;bottom:0;width:7px;cursor:col-resize;z-index:2;touch-action:none}
+.sizer::after{content:'';position:absolute;top:0;bottom:0;left:3px;width:1px;background:transparent;transition:background .15s}
+.sizer:hover::after,.sizer.on::after{background:var(--accent);width:2px;left:2.5px}
+body.resizing{cursor:col-resize;user-select:none}
+@media (max-width:860px){.sizer{display:none}}
+.head{display:flex;align-items:center;justify-content:space-between;height:28px;padding:0 4px 0 10px;margin-bottom:4px}
+.head h2{font-size:12.5px;color:var(--mute);font-weight:600}
+#rootSel{height:24px;padding:0 8px;margin-left:-8px;border:0;background:none;color:inherit;font-weight:600;font-size:12.5px;border-radius:6px}
+#rootSel:hover:not(:disabled){background:var(--line);border:0}
+.head.on #rootSel{background:var(--lav);color:var(--ink)}
+#fsec{flex:1;display:flex;flex-direction:column;min-height:140px}
+#folders,#projects{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+background:linear-gradient(var(--soft) 30%,transparent) top/100% 24px no-repeat local,linear-gradient(transparent,var(--soft) 70%) bottom/100% 24px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(40,30,80,.14),transparent) top/100% 8px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(40,30,80,.14),transparent) bottom/100% 8px no-repeat scroll}
+#folders{flex:1;min-height:0;padding-bottom:12px;margin:0 -6px;padding-inline:6px}
+#projects{max-height:min(28vh,200px);margin:0 -6px;padding-inline:6px}
+@media (max-width:860px){#folders{max-height:50vh}}
+#fsec.drop{outline:2px dashed var(--accent);outline-offset:-2px;border-radius:12px;background:var(--pick)}
+.heads{display:flex;gap:2px}
+.ico{width:28px;height:28px;padding:0;display:grid;place-items:center;border-color:transparent;background:none;font-size:14px;border-radius:8px;color:var(--mute)}
+.ico:hover:not(:disabled){color:var(--ink)}
+.ico.danger{background:none}.ico.danger:hover:not(:disabled){background:var(--peach);border-color:transparent;color:var(--bad)}
+.ico:disabled{opacity:.3}
+.item{display:flex;align-items:center;gap:10px;width:100%;height:36px;text-align:left;background:none;border-color:transparent;margin-bottom:2px;padding:0 10px}
+.item span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item.on{background:var(--lav);font-weight:600}
+.item small{color:var(--mute);background:var(--panel);border-radius:10px;padding:0 7px;font-size:11.5px;min-width:24px;text-align:center;font-weight:500}
+.item svg{flex:none;color:var(--accent)}
+.trow{display:flex;align-items:center;padding-left:calc(var(--d)*12px)}
+.trow .item{flex:1;min-width:0;padding-left:6px}
+.item.editing{background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--accent);padding:0 6px 0 6px;cursor:text}
+.fin{flex:1;min-width:0;height:26px!important;border:0!important;padding:0 2px!important;background:none!important;outline:none;font-weight:500}
+.item.editing:has(.fin[aria-invalid=true]){box-shadow:inset 0 0 0 1.5px var(--bad)}
+.ferr{margin:2px 0 6px calc(var(--d)*14px + 26px);font-size:12px;color:var(--bad);background:var(--peach);border-radius:7px;padding:4px 8px}
+.tog{flex:none;width:20px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--mute);border-radius:6px}
+.tog svg{transition:transform .15s}.tog.open svg{transform:rotate(90deg)}
+button.tog:hover:not(:disabled){background:var(--line);border:0}
+.item.drop,.frow.drop{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--pick)}
+.store{margin-top:auto;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--mute)}
+.store b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13px;margin-bottom:2px}
+.store code{display:block;font-family:inherit;font-size:11.5px;line-height:1.4;word-break:break-all;margin-bottom:6px}
+.store .mv{margin-top:10px;width:100%;height:30px;font-size:12.5px}
+.item em{font-style:normal;font-size:12px;color:var(--mute)}
+.drv{flex:none;width:16px;height:16px;display:grid;place-items:center;font-size:12px}
+</style>
+<nav class="side" id="side"><div class="sizer" id="sizer" role="separator" aria-orientation="vertical" aria-label="Ubah lebar panel folder" tabindex="0" title="Seret untuk mengubah lebar. Klik dua kali untuk ukuran semula."></div>
+<section><div class="head"><h2>Proyek</h2><div class="heads"><button class="ico" id="newP" title="Proyek baru" aria-label="Proyek baru">＋</button><button class="ico" id="renP" title="Ganti nama proyek" aria-label="Ganti nama proyek">✎</button><button class="ico" id="mvP" title="Pindahkan proyek" aria-label="Pindahkan proyek">⇄</button><button class="ico danger" id="delP" title="Hapus proyek" aria-label="Hapus proyek">🗑</button></div></div><div id="projects"></div></section>
+<section id="fsec" data-rootdrop><div class="head" id="fhead"><h2><button id="rootSel" title="Klik untuk tidak memilih folder: folder baru dibuat di tingkat atas">Folder</button></h2><div class="heads"><button class="ico" id="newF" title="Folder baru di dalam folder terpilih (Shift+klik: di tingkat atas)" aria-label="Folder baru di dalam folder terpilih">＋</button><button class="ico" id="renF" title="Ganti nama folder (F2)" aria-label="Ganti nama folder">✎</button><button class="ico danger" id="delF" title="Hapus folder" aria-label="Hapus folder">🗑</button></div></div><div id="folders" role="tree" aria-label="Folder proyek"></div></section>
+<div class="store" id="store"></div>
+</nav>
+
+<style>
+.main{display:flex;flex-direction:column;min-height:440px;min-width:0}
+.main{container-type:inline-size}
+@container (max-width:700px){.main .top{flex-wrap:wrap}.main .top .grow{flex:1 1 100%}.main .top input[type=search]{flex:1;width:auto}.cols,.row{grid-template-columns:24px minmax(0,1fr) 84px auto}.cols span:nth-child(3),.row>span:nth-child(3),.cols .c-dim,.row .dim{display:none}}
+.top{display:flex;align-items:center;gap:12px;padding:18px 20px 14px}
+.top h1{font-size:19px;line-height:1.2}
+.crumbs2{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:12.5px;color:var(--mute);margin:-4px 0 2px -6px}
+.crumbs2 button{height:24px;padding:0 6px;border:0;background:none;color:var(--mute);font-size:12.5px}
+.crumbs2 button:hover:not(:disabled){color:var(--ink);background:var(--soft);border:0}
+.top p{color:var(--mute);font-size:12.5px}
+.top .grow{flex:1;min-width:0}
+.top input[type=search]{width:220px}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.switch input{appearance:none;width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .15s}
+.switch input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.switch input:checked{background:var(--accent)}.switch input:checked::after{left:16px}
+.switch input:disabled{opacity:.5;cursor:default}
+.conv .switch.tidy{display:flex;align-items:center;gap:10px;white-space:normal;font-size:13px}
+.selbar{display:flex;align-items:center;gap:8px;margin:0 20px 10px;padding:0 6px 0 14px;height:46px;border-radius:12px;background:var(--lav)}
+.selbar b{flex:1;font-weight:600}
+.selbar select{width:auto;min-width:150px}
+.selbar .ghost{background:none;border-color:transparent}
+.cols,.row{display:grid;grid-template-columns:24px minmax(0,1fr) 60px 96px 92px auto;gap:14px;align-items:center;padding:0 14px}
+.cols{height:36px;margin:0 20px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:600}
+.cols .r,.row .r{text-align:right}
+.list{flex:1;overflow:auto;padding:6px 20px 16px}
+.list.drag{outline:2px dashed var(--accent);outline-offset:-8px;background:var(--pick)}
+.row{min-height:62px;border-radius:12px;margin-top:2px}
+.row:hover{background:var(--soft)}
+.row.on{background:var(--pick)}
+.file{display:flex;align-items:center;gap:12px;min-width:0}
+.thumb{position:relative;flex:none}
+.file img{width:52px;height:38px;object-fit:cover;border-radius:8px;background:var(--soft);display:block;border:1px solid var(--line)}
+.st{position:absolute;right:-6px;bottom:-6px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;border:2px solid var(--panel);line-height:1}
+.st.synced{background:#9fdcbf;color:#1d5c43}.st.pending{background:#f3d98c;color:#6b5310}.st.uploading,.st.downloading{background:#b9d6f5;color:#1f4b75;animation:pulse 1s ease-in-out infinite}.st.cloud{background:#dfeefc;color:#2f5f8f}
+@keyframes pulse{50%{opacity:.45}}
+.row.na .thumb img{opacity:.35;filter:grayscale(.7)}.row.na .name{color:var(--mute)}
+.sub{display:flex;gap:10px}.sub .info{color:var(--mute);font-weight:500}
+.file div{min-width:0}
+.name{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sub{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden}
+.dim{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 0;width:46px;text-align:center;background:var(--lav)}
+.tag.webp{background:var(--mint);color:var(--good)}.tag.png{background:var(--sky)}.tag.jpg{background:var(--butter)}.tag.bmp{background:var(--peach)}
+.size{font-size:13px;text-align:right}
+.weight{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.weight i{display:block;height:100%;background:color-mix(in srgb,var(--accent) 45%,transparent);border-radius:3px}
+.weight.new i{background:#8fd3b3}
+.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.rowacts{display:flex;gap:4px;justify-content:flex-end}
+.ib{width:32px;height:32px;padding:0;display:grid;place-items:center;border-color:transparent;background:none;color:var(--mute)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover:not(:disabled){color:var(--ink);background:var(--soft);border-color:var(--line)}
+.ib.del:hover:not(:disabled){color:var(--bad);background:var(--peach);border-color:transparent}
+.row:not(:hover):not(.on) .ib.del{opacity:.55}.rowacts button{height:30px;font-size:12.5px;padding:0 10px}
+.frow{cursor:pointer}.frow:hover{background:var(--soft)}
+.fthumb{width:52px;height:38px;border-radius:8px;background:var(--lav);display:grid;place-items:center;flex:none}.fthumb svg{width:22px;height:22px;color:var(--accent)}
+.frow .go{font-size:12.5px;color:var(--mute);padding:0 8px}.frow:hover .go{color:var(--ink)}
+.row[draggable=true]{cursor:grab}
+.empty{margin:20px 0;padding:56px 24px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:16px;display:grid;gap:12px;justify-items:center}
+.empty b{color:var(--ink);font-size:15px}
+.skel{pointer-events:none}.skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}
+.skel .thumbsk{width:52px;height:38px;border-radius:8px}@keyframes sh{to{background-position:-200% 0}}
+.banner{display:flex;align-items:center;gap:12px;margin:0 20px 10px;padding:10px 12px 10px 14px;border-radius:12px;font-size:13px;background:var(--sky)}
+.banner.warn{background:var(--butter)}.banner p{flex:1}.banner button{height:30px;font-size:12.5px}
+.list.drag::after{content:attr(data-drop);position:sticky;bottom:12px;display:block;width:max-content;margin:12px auto 0;padding:8px 16px;border-radius:20px;background:var(--accent);color:var(--on);font-weight:600;font-size:13px}
+.row.working{background:var(--pick)}.row.working .st,.row.working .thumb::after{animation:pulse 1s ease-in-out infinite}
+.row.working .thumb::after{content:'';position:absolute;inset:0;border-radius:8px;background:rgba(116,104,201,.25)}
+@media (max-width:1240px){.cols,.row{grid-template-columns:24px minmax(0,1fr) 60px 92px auto}.cols .c-dim,.row .dim{display:none}}
+@media (max-width:1120px){.top{flex-wrap:wrap}.top .grow{flex-basis:100%}.top input[type=search]{width:auto;flex:1}.cols,.row{grid-template-columns:24px minmax(0,1fr) 84px auto}.cols span:nth-child(3),.row>span:nth-child(3){display:none}.selbar{flex-wrap:wrap;height:auto;padding:8px 8px 8px 14px}}
+@media (max-width:640px){.top{flex-wrap:wrap}.top input[type=search]{width:100%;order:3}.cols{display:none}.row{grid-template-columns:24px minmax(0,1fr) auto;padding:8px 10px}.row .tag,.row .size{display:none}.rowacts{flex-direction:column}.selbar{flex-wrap:wrap;height:auto;padding:8px 12px}}
+</style>
+<main class="main">
+<div class="top">
+<div class="grow"><nav class="crumbs2" id="crumbs" aria-label="Lokasi folder"></nav><h1 id="title"></h1><p id="summary"></p></div>
+
+<input type="search" id="q" placeholder="Cari nama file" aria-label="Cari file">
+<button class="primary" id="add">Tambah gambar</button>
+
+</div>
+<div class="banner" id="banner" hidden role="status"></div>
+<div class="selbar" id="selbar" hidden>
+<b id="selCount"></b>
+<select id="move" aria-label="Pindahkan file terpilih"></select>
+<button id="delFiles" class="danger">Hapus</button>
+<button id="clearSel" class="ghost">Batal pilih</button>
+</div>
+<div class="cols" id="cols"><input type="checkbox" id="all" aria-label="Pilih semua"><span>Nama</span><span>Format</span><span class="c-dim">Dimensi</span><span class="r">Ukuran</span><span></span></div>
+<div class="list" id="list" aria-busy="true"><div class="row skel" aria-hidden="true"><i style="width:16px;height:16px"></i><div class="file"><i class="thumbsk"></i><i style="width:55%"></i></div><i></i><i class="dim"></i><i></i><i></i></div><div class="row skel" aria-hidden="true"><i style="width:16px;height:16px"></i><div class="file"><i class="thumbsk"></i><i style="width:40%"></i></div><i></i><i class="dim"></i><i></i><i></i></div><div class="row skel" aria-hidden="true"><i style="width:16px;height:16px"></i><div class="file"><i class="thumbsk"></i><i style="width:48%"></i></div><i></i><i class="dim"></i><i></i><i></i></div></div>
+</main>
+
+<style>
+.conv{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+.cbody{flex:1;overflow:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:18px}
+.ctop h2{font-size:16px}.ctop p{color:var(--mute);font-size:12.5px}
+.group{display:grid;gap:10px}
+.group h3{font-size:12.5px;color:var(--mute);font-weight:600}
+.group+.group{padding-top:18px;border-top:1px solid var(--line)}
+.conv label{display:grid;gap:6px;font-weight:500;font-size:13px}
+.conv label span{display:flex;justify-content:space-between;align-items:center}
+.conv output{background:var(--lav);border-radius:6px;padding:0 8px;font-weight:600;font-size:12.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.fmts button{border-color:transparent;background:none;height:32px;padding:0;font-weight:500}
+.fmts button.on{background:var(--panel);color:var(--accent);font-weight:700;box-shadow:0 1px 4px rgba(90,80,160,.2)}
+.conv input[type=range]{width:100%;accent-color:var(--accent)}
+.hint{font-size:12px;color:var(--mute)}
+.cfoot{padding:14px 18px 18px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--soft)}
+#go{height:42px;border-radius:11px;font-size:14px}
+.total{display:grid;gap:2px;background:var(--mint);border-radius:11px;padding:10px 14px;color:var(--good);font-size:12.5px}
+.total.up{background:var(--peach);color:var(--bad)}
+.total{position:relative;padding-right:40px}.total .x{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;border-color:transparent;background:none;color:inherit;font-size:16px}
+.total .x:hover:not(:disabled){background:rgba(255,255,255,.5);border-color:transparent}
+.total strong{font-size:17px;white-space:nowrap}
+progress{width:100%;accent-color:var(--accent);height:8px}
+</style>
+<aside class="conv">
+<div class="cbody">
+<div class="ctop"><h2 id="ptitle">Konversi</h2><p id="convFor"></p></div>
+<div class="opt" id="modes" role="group" aria-label="Mode"><label><input type="radio" name="mode" value="convert" checked>Konversi</label><label><input type="radio" name="mode" value="cutout">Hapus latar</label></div>
+<div class="group"><h3>Format hasil</h3><div class="fmts" id="fmts" role="group" aria-label="Format hasil"></div><div class="hint" id="fmtHint"></div></div>
+<div class="group rm" id="rm" hidden>
+<h3>Pengaturan hapus latar</h3>
+<div class="model" id="model"></div>
+<div class="lbl">Latar pengganti</div>
+<div class="opt three" id="bgopt"><label><input type="radio" name="bg" value="transparent" checked>Transparan</label><label><input type="radio" name="bg" value="white">Putih</label><label><input type="radio" name="bg" value="color">Warna</label></div>
+<div id="colorrow" class="colorrow" hidden><input type="color" class="colorsw" id="bgcolor" value="#f6c945" aria-label="Warna latar"><span class="hint">Warna latar pengganti</span></div>
+<label><span>Haluskan tepi <output id="fv">2</output></span><input type="range" id="feather" min="0" max="8" value="2"></label>
+<label class="switch tidy"><input type="checkbox" id="crop">Pangkas ke objek</label>
+<p class="hint" style="margin-top:-6px">Memotong gambar sedekat mungkin ke objek, cocok untuk foto produk.</p>
+</div>
+<div class="group"><h3>Pengaturan</h3>
+<label id="qWrap"><span>Kualitas <output id="qv">80</output></span><input type="range" id="quality" min="10" max="100" value="80"></label>
+<label class="switch tidy"><input type="checkbox" id="delSrc">Hapus file asli setelah dikonversi</label><p class="hint" style="margin-top:-6px">File asli dipindah ke Recycle Bin, jadi folder tidak penuh. Masih bisa diurungkan.</p>
+<div class="two"><label>Lebar maks. (px)<input type="number" id="maxw" min="16" placeholder="Asli"></label><label>Akhiran nama<input type="text" id="suffix" placeholder="-web"></label></div>
+</div>
+<div class="group"><h3>Simpan ke</h3><select id="dest" aria-label="Folder tujuan"></select></div>
+</div>
+<div class="cfoot">
+<div class="total" id="total" hidden></div>
+<progress id="prog" value="0" max="1" hidden></progress>
+<button class="primary" id="go">Konversi</button>
+</div>
+</aside>
+</div>
+<footer class="foot" id="status" role="status" aria-live="polite">Buat proyek baru atau hubungkan folder yang sudah ada untuk mulai.</footer>
+</div>
+<dialog id="dlg"></dialog>
+<dialog id="dlg2"></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

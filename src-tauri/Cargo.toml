@@ -1,0 +1,32 @@
+[package]
+name = "pixpack"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "pixpack_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "gif", "webp", "ico", "tiff"] }
+webp = "0.3"
+fast_image_resize = { version = "5", features = ["image"] }
+rayon = "1"
+thiserror = "2"
+trash = "5"
+ureq = { version = "3", features = ["platform-verifier"] }
+md-5 = "0.10"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "tracing", "download-binaries", "tls-native", "copy-dylibs", "api-24"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true
