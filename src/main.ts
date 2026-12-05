@@ -8,7 +8,18 @@ import "./ui.css";
 async function boot() {
   if ("__TAURI_INTERNALS__" in window) {
     const { getCurrentWindow } = await import("@tauri-apps/api/window");
-    (window as unknown as { __pixpackWindow: unknown }).__pixpackWindow = getCurrentWindow();
+    const appWindow = getCurrentWindow();
+    (window as unknown as { __pixpackWindow: unknown }).__pixpackWindow = appWindow;
+
+    const bar = document.querySelector<HTMLElement>(".bar");
+    bar?.removeAttribute("data-tauri-drag-region");
+    document.querySelector("#path")?.removeAttribute("data-tauri-drag-region");
+    bar?.addEventListener("mousedown", (event) => {
+      const target = event.target as HTMLElement;
+      if (event.button === 0 && !target.closest("#path, button, input, select, textarea")) {
+        void appWindow.startDragging();
+      }
+    });
   }
   // @ts-ignore: api.js dan ui.js adalah JS murni
   const api = await import("./api.js");
