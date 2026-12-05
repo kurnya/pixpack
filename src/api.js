@@ -33,6 +33,8 @@ const ENGINE_BYTES = 45474481;
 const progressCbs = [];
 const workCbs = [];
 let mockCancel = false;
+let mockDrive = false, gdCancel = false;
+const driveCbs = [];
 
 const real = {
   scan: (root) => call("scan_project", { root }),
@@ -52,6 +54,13 @@ const real = {
   modelRemove: (id) => call("model_remove", { id }),
   removeBackgrounds: (paths, options) => call("remove_backgrounds", { paths, options }),
   cancelWork: (on) => call("cancel_work", { on }),
+  driveStatus: () => call("drive_status"),
+  driveSetup: () => call("drive_setup"),
+  driveCancel: () => call("drive_cancel"),
+  onDriveStep: async (cb) => {
+    const ev = await import("@tauri-apps/api/event");
+    return ev.listen("drive-step", (e) => cb(e.payload));
+  },
   onWork: async (cb) => {
     const ev = await import("@tauri-apps/api/event");
     return ev.listen("work-progress", (e) => cb(e.payload));
@@ -206,6 +215,22 @@ const mock = {
   modelRemove: async (id) => { mockHave.delete(id); },
   onModelProgress: async (cb) => { progressCbs.push(cb); return () => {}; },
   onWork: async (cb) => { workCbs.push(cb); return () => {}; },
+  driveStatus: async () => (mockDrive ? { state: "ready", letter: "G:", root: "G:\\", path: "G:\\Drive Saya" } : { state: "missing" }),
+  driveCancel: async () => { gdCancel = true; },
+  onDriveStep: async (cb) => { driveCbs.push(cb); return () => { const i = driveCbs.indexOf(cb); if (i >= 0) driveCbs.splice(i, 1); }; },
+  driveSetup: async () => {
+    gdCancel = false;
+    const t = window.__mockGdMs ?? 500, emit = (e) => driveCbs.slice().forEach((cb) => cb(e)), wait = () => new Promise((r) => setTimeout(r, t));
+    for (let p = 0; p <= 100; p += 20) { if (gdCancel) return; emit({ step: "download", pct: p }); await wait(); }
+    if (gdCancel) return;
+    emit({ step: "install" }); await wait(); await wait();
+    if (window.__gdFail && !window.__gdFailed) { window.__gdFailed = true; emit({ step: "error", message: "Izin administrator ditolak, jadi pemasangan dibatalkan." }); return; }
+    if (gdCancel) return;
+    emit({ step: "signin" }); await wait(); await wait(); await wait();
+    if (gdCancel) return;
+    mockDrive = true;
+    emit({ step: "ready", path: "G:\\Drive Saya", letter: "G:", root: "G:\\" });
+  },
   cancelWork: async (on) => { mockCancel = !!on; },
   removeBackgrounds: async (paths, o) => {
     await new Promise((r) => setTimeout(r, window.__mockCutMs ?? 250));
@@ -298,6 +323,10 @@ export const modelDownload = (...a) => impl.modelDownload(...a);
 export const modelRemove = (...a) => impl.modelRemove(...a);
 export const removeBackgrounds = (...a) => impl.removeBackgrounds(...a);
 export const cancelWork = (...a) => impl.cancelWork(...a);
+export const driveStatus = (...a) => impl.driveStatus(...a);
+export const driveSetup = (...a) => impl.driveSetup(...a);
+export const driveCancel = (...a) => impl.driveCancel(...a);
+export const onDriveStep = (...a) => impl.onDriveStep(...a);
 export const onWork = (...a) => impl.onWork(...a);
 export const onModelProgress = (...a) => impl.onModelProgress(...a);
 export const upscaleEngine = (...a) => impl.upscaleEngine(...a);

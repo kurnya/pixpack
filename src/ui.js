@@ -12,7 +12,9 @@ const clean=s=>s.replace(/[\\/:*?"<>|]/g,'').trim();
 const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
 const baseName=p=>p.replace(/[\\/]+$/,'').split(/[\\/]/).pop();
 const parentDir=p=>p.replace(/[\\/]+$/,'').replace(/[\\/][^\\/]*$/,'');
-const isDrivePath=p=>/^[A-Za-z]:\\(My Drive|Shared drives|Google Drive)(\\|$)/i.test(p)||/\\Google Drive(\\|$)/i.test(p);
+let driveRoots=[];
+const underRoot=p=>driveRoots.some(r=>p.toLowerCase().startsWith(r.toLowerCase()));
+const isDrivePath=p=>/^[A-Za-z]:\\(My Drive|Drive Saya|Shared drives|Drive bersama|Google Drive)(\\|$)/i.test(p)||/\\Google Drive(\\|$)/i.test(p)||underRoot(p);
 
 /* ---------- penyimpanan pengaturan dan daftar proyek ---------- */
 const KEY='pixpack-state';
@@ -209,24 +211,46 @@ const nameField=v=>`<input type="text" name="n" maxlength="60" value="${esc(v)}"
 const chooseDir=async(start,title)=>{try{return await api.pickDir(start,title)}catch(e){say(msg(e),'err');return null}};
 
 function addProject(name,root){const p=mkProject(name,root);projects.push(p);P=p;F=rootOf(p);sel.clear();$('q').value='';persist();render();refresh(p);return p}
-function newProject(startLink){let parent=settings.drive,linked=null;
+/* ---------- Google Drive for desktop ---------- */
+let gd={state:'unknown'};
+function setGd(info,pick){gd=info;driveRoots=info.root?[info.root.replace(/[\\/]+$/,'')+'\\']:[];if(info.state==='ready'&&info.path&&(pick||!underRoot(settings.drive)))settings.drive=info.path;
+ let ch=false;projects.forEach(p=>{const d=isDrivePath(p.root);if(p.drive!==d){p.drive=d;ch=true}});if(ch)persist()}
+async function loadDrive(){try{setGd(await api.driveStatus())}catch{setGd({state:'missing'})}}
+const GSTEPS=[['download','Unduh installer','Dari situs resmi Google'],['install','Pasang Drive for desktop','Klik Ya saat Windows meminta izin.'],['signin','Masuk ke akun Google','Masuk di jendela Google Drive yang terbuka.'],['ready','Siap dipakai','']];
+function driveWizard(done){
+ const d=$('dlg2');d.className='';let cur=0,pct=0,fail='',path='',running=true,off=()=>{};
+ const paint=()=>{const idx=cur;d.innerHTML=`<h3>Hubungkan Google Drive</h3><ol class="gsteps">${GSTEPS.map(([k,t,s],i)=>{const st=fail&&i===idx?'err':i<idx||(i===idx&&k==='ready')?'done':i===idx?'on':'';
+  const sub=fail&&i===idx?fail:k==='ready'&&i===idx?esc(path):i===idx||(i>idx&&s)?s:'';
+  return`<li class="${st}"><i class="gi"></i><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}${k==='download'&&i===idx&&!fail?`<div class="gbar"><i style="width:${pct}%"></i></div>`:''}</div></li>`}).join('')}</ol>
+ <div class="dacts">${cur===3?'<button type="button" class="primary" data-ok>Pakai Google Drive</button>':fail?'<a class="lnk" href="https://www.google.com/drive/download/" target="_blank" rel="noopener">Unduh manual</a><button type="button" data-x>Tutup</button><button type="button" class="primary" data-retry>Coba lagi</button>':'<button type="button" data-x>Batal</button>'}</div>`;
+  const x=d.querySelector('[data-x]');if(x)x.onclick=()=>{api.driveCancel();off();d.close()};
+  const ok=d.querySelector('[data-ok]');if(ok)ok.onclick=()=>{d.close();done&&done()};
+  const rt=d.querySelector('[data-retry]');if(rt)rt.onclick=start};
+ const start=async()=>{cur=0;pct=0;fail='';paint();off=await api.onDriveStep(e=>{if(e.step==='error'){fail=e.message||'Gagal.';paint();return}
+   const i=GSTEPS.findIndex(s=>s[0]===e.step);if(i<0)return;cur=i;if(e.pct!=null)pct=e.pct;if(e.path){path=e.path;setGd({state:'ready',path:e.path,letter:e.letter,root:e.root},true)}paint()});
+  try{await api.driveSetup()}catch(err){fail=msg(err);paint()}};
+ d.onclose=()=>{off();render()};if(!d.open)d.showModal();start()}
+
+function newProject(startLink){let parent=gd.state==='missing'?settings.local:settings.drive,linked=null;
 const dl=ask('Proyek baru',`<div class="opt"><label><input type="radio" name="mode" value="new" ${startLink?'':'checked'}>Folder baru</label><label><input type="radio" name="mode" value="link" ${startLink?'checked':''}>Folder yang ada</label></div>
-<div data-new style="display:grid;gap:10px"><div class="lbl">Simpan di</div><div class="opt"><label><input type="radio" name="loc" value="drive" checked>☁ Google Drive</label><label><input type="radio" name="loc" value="local">🖥 Komputer ini</label></div>
+<div data-new style="display:grid;gap:10px"><div class="lbl">Simpan di</div><div class="opt"><label><input type="radio" name="loc" value="drive" ${gd.state=='missing'?'':'checked'}>☁ Google Drive</label><label><input type="radio" name="loc" value="local" ${gd.state=='missing'?'checked':''}>🖥 Komputer ini</label></div>
+<div class="gcard" data-gcard hidden><div><b>Google Drive belum terhubung</b><small>Pixpack bisa memasangnya untuk Anda.</small></div><button type="button" class="primary" data-gconn>Hubungkan</button></div>
 <div class="lbl">Nama proyek</div>${nameField('')}<div class="lbl">Folder awal</div><select name="t" aria-label="Folder awal"><button><selectedcontent></selectedcontent></button><option value="none"><span>Kosong:</span> <small>tanpa folder, isi sendiri</small></option><option value="sumber,hasil,logo"><span>Website:</span> <small>sumber, hasil, logo</small></option><option value="mentah,siap-unggah"><span>Media sosial:</span> <small>mentah, siap-unggah</small></option></select>
 <div class="lbl">Lokasi</div><div class="locrow"><code data-loc></code><button type="button" data-pick>Ubah…</button></div></div>
 <div data-link style="display:grid;gap:10px"><div class="lbl">Folder proyek</div><div class="locrow"><code data-lk>Belum dipilih</code><button type="button" data-pickl>Pilih folder…</button></div><div class="lbl">Nama proyek</div><input type="text" name="ln" maxlength="60" aria-label="Nama proyek" placeholder="Diambil dari nama folder"></div>
 <p class="note" data-hint></p>`,'Buat proyek',async d=>{
  if(d.get('mode')==='link'){if(!linked)return'Pilih folder proyek dulu.';if(projects.some(p=>same(p.root,linked)))return'Folder itu sudah menjadi proyek.';addProject(clean(d.get('ln')||'')||baseName(linked),linked);say(`Folder ${linked} dihubungkan sebagai proyek.`);return}
- const n=clean(d.get('n')||'');if(!n)return'Tulis nama proyek dulu.';const root=parent+'\\'+n;
+ const n=clean(d.get('n')||'');if(!n)return'Tulis nama proyek dulu.';if(gd.state==='missing'&&d.get('loc')==='drive')return'Hubungkan Google Drive dulu, atau pilih Komputer ini.';const root=parent+'\\'+n;
  if(projects.some(p=>same(p.root,root)))return`Sudah ada proyek di ${root}. Pilih nama atau lokasi lain.`;
  const t=d.get('t');await api.makeDir(root);if(t&&t!=='none')for(const f of t.split(','))await api.makeDir(root+'\\'+f);
  addProject(n,root);say(`Proyek ${n} dibuat di ${root}.`)});
 const f=dl.querySelector('form'),hint=dl.querySelector('[data-hint]'),loc=dl.querySelector('[data-loc]'),lk=dl.querySelector('[data-lk]');
 const upd=e=>{if(e&&e.target.name==='loc')parent=f.loc.value==='drive'?settings.drive:settings.local;
- const link=f.mode.value==='link';dl.querySelector('[data-new]').hidden=link;dl.querySelector('[data-link]').hidden=!link;dl.querySelector('.dacts .primary').textContent=link?'Hubungkan folder':'Buat proyek';
+ const link=f.mode.value==='link';const gm=gd.state==='missing'&&f.loc.value==='drive'&&!link;dl.querySelector('[data-gcard]').hidden=!gm;loc.parentElement.hidden=gm;loc.parentElement.previousElementSibling.hidden=gm;hint.hidden=gm;dl.querySelector('[data-new]').hidden=link;dl.querySelector('[data-link]').hidden=!link;dl.querySelector('.dacts .primary').textContent=link?'Hubungkan folder':'Buat proyek';
  loc.textContent=parent+'\\'+(clean(f.n.value)||'nama proyek');lk.textContent=linked||'Belum dipilih';
  hint.textContent=link?'Folder dipakai apa adanya. Subfolder dan gambar di dalamnya langsung terbaca. Tidak ada yang diubah atau dipindah.':isDrivePath(parent)?'Folder dibuat di dalam Google Drive, jadi disinkronkan oleh Google Drive for desktop.':'Folder dibuat di komputer ini dan tidak ikut tersinkron ke Drive.'};
 f.onchange=upd;f.n.oninput=()=>upd();
+dl.querySelector('[data-gconn]').onclick=()=>driveWizard(()=>{parent=settings.drive;f.loc.value='drive';upd()});
 dl.querySelector('[data-pick]').onclick=async()=>{const p=await chooseDir(parent,'Pilih lokasi proyek');if(p){parent=p.replace(/[\\/]+$/,'');f.loc.value=isDrivePath(parent)?'drive':'local';upd()}};
 dl.querySelector('[data-pickl]').onclick=async()=>{const p=await chooseDir(settings.drive,'Pilih folder proyek yang sudah ada');if(p){linked=p.replace(/[\\/]+$/,'');if(!f.ln.value)f.ln.placeholder=baseName(linked);upd()}};
 upd()}
@@ -470,11 +494,15 @@ const dl=ask('Pengaturan',`<div class="sect"><h4>Tampilan</h4>
 ${[['custom','Utama','Tombol dan teks penting'],['c2','Sorot','Item terpilih dan lencana'],['c3','Latar','Permukaan dan sisi samping']].map(([key,n,d],i)=>`<div class="crow" data-r="${i}"><input type="color" data-i="${key}" aria-label="Warna ${n}" value="${goodHex(theme[key],'#888888')}"><input type="text" data-h="${key}" maxlength="7" spellcheck="false" aria-label="Kode hex ${n}" value="${esc(theme[key])}"><span class="role"><b>${n}</b><small>${d}</small></span></div>`).join('')}
 <p class="hint">Mode gelap memakai warna Sorot.</p></div>
 <p class="hint">Perubahan langsung terlihat.</p></div>
+<div class="sect"><h4>Google Drive</h4><div class="gcard ${gd.state}" data-gset></div></div>
 <div class="sect"><h4>Lokasi folder</h4>
 <div class="lbl">Proyek baru di Google Drive dibuat di</div><div class="locrow"><code data-c="drive"></code><button type="button" data-p="drive">Ubah…</button></div>
 <div class="lbl">Proyek baru di komputer dibuat di</div><div class="locrow"><code data-c="local"></code><button type="button" data-p="local">Ubah…</button></div>
 <p class="hint">Hanya untuk proyek baru.</p></div>`,'Simpan',()=>{savedOk=true;settings.drive=tmp.drive;settings.local=tmp.local;try{localStorage.setItem('gg-theme',JSON.stringify(theme))}catch{}persist();say('Pengaturan disimpan.')});
 dl.classList.add('settings');
+const gset=dl.querySelector('[data-gset]'),paintG=()=>{gset.className='gcard '+gd.state;gset.innerHTML=gd.state==='ready'?`<div><b>✓ Terhubung</b><small>${esc(gd.path)}</small></div><button type="button" data-gcheck>Periksa ulang</button>`:`<div><b>Belum terhubung</b><small>Pixpack bisa memasang Drive for desktop untuk Anda.</small></div><button type="button" class="primary" data-gconn2>Hubungkan</button>`;
+ const c=gset.querySelector('[data-gconn2]');if(c)c.onclick=()=>driveWizard(()=>{tmp.drive=settings.drive;show();paintG()});
+ const k=gset.querySelector('[data-gcheck]');if(k)k.onclick=async()=>{await loadDrive();tmp.drive=settings.drive;show();paintG()}};paintG();
 const form=dl.querySelector('form'),cu=dl.querySelector('[data-custom]'),show=()=>{dl.querySelectorAll('[data-c]').forEach(c=>c.textContent=tmp[c.dataset.c]);dl.querySelector('[data-accname]').textContent=accName(theme);cu.hidden=theme.accent!=='custom';const n=Math.min(3,Math.max(1,+theme.n||1));cu.querySelectorAll('.crow').forEach((r,i)=>r.hidden=i>=n)};
 const setTheme=p=>{theme={...theme,...p};applyTheme(theme);show()};
 form.addEventListener('change',e=>{const nm=e.target.name;
@@ -523,3 +551,4 @@ let focusT;addEventListener('focus',()=>{clearTimeout(focusT);focusT=setTimeout(
 
 render();
 projects.forEach(p=>refresh(p));
+loadDrive().then(render);

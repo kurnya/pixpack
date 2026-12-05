@@ -1,5 +1,6 @@
 mod bgremove;
 mod convert;
+mod drive;
 mod fsops;
 mod upscale;
 
@@ -54,6 +55,9 @@ pub fn run() {
             upscale::upscale_remove,
             upscale::upscale_files,
             upscale::cancel_work,
+            drive::drive_status,
+            drive::drive_setup,
+            drive::drive_cancel,
             scan_project,
             make_dir,
             rename_path,

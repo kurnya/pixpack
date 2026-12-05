@@ -15,6 +15,7 @@
         "title": "Pixpack",
         "width": 1240,
         "height": 780,
+        "center": true,
         "minWidth": 900,
         "minHeight": 560,
         "decorations": false,

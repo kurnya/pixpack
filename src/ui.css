@@ -362,3 +362,26 @@ body{padding:0;background:var(--panel)}
 .rext{color:var(--mute);font-weight:500;flex:none}
 .rerr{margin:4px 0 0}
 .row .name[data-name]{cursor:text}
+
+/* ---- hubungkan Google Drive ---- */
+.gcard{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.gcard[hidden]{display:none}
+.gcard b{display:block;font-size:13.5px;color:var(--ink)}
+.gcard small{display:block;color:var(--mute);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.gcard.ready{border-style:solid;background:var(--mint)}
+.gsteps{list-style:none;display:grid;gap:16px;padding:0;margin:4px 0 8px}
+.gsteps li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;color:var(--mute)}
+.gsteps li.on,.gsteps li.done,.gsteps li.err{color:var(--ink)}
+.gsteps b{font-size:14px}
+.gsteps small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.gsteps li.err small{color:var(--bad)}
+.gi{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 inherit;font-style:normal;box-sizing:border-box}
+.gsteps li.on .gi{border-color:var(--accent);border-right-color:transparent;animation:rot .8s linear infinite}
+.gsteps li.done .gi{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.gsteps li.done .gi::after{content:'\2713'}
+.gsteps li.err .gi{background:var(--bad);border-color:var(--bad);color:#fff}
+.gsteps li.err .gi::after{content:'!'}
+.gbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.gbar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.dacts .lnk{margin-right:auto;align-self:center;font-size:12.5px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.gsteps li.on .gi{animation-duration:2.4s}}
